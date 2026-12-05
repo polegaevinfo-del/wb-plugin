@@ -2,5 +2,6 @@ fastapi
 uvicorn
 httpx
 mcp==1.2.0
+pydantic==2.5.2
 starlette
 sse-starlette
