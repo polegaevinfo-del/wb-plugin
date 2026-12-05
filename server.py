@@ -8,7 +8,6 @@ import asyncio
 
 app = FastAPI(title="Wildberries MCP Server")
 
-# Разрешаем CORS для Алисы
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -17,9 +16,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ДОБАВИЛИ КУКИ И ЗАГОЛОВКИ, ЧТОБЫ WB НЕ БЛОКИРОВАЛ
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Accept": "application/json"
+    "Accept": "*/*",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Origin": "https://www.wildberries.ru",
+    "Referer": "https://www.wildberries.ru/",
+    "Cookie": "_wbauid=123456789; __zzatw-wb=123456789; _wbid=123456789" # Тестовые куки
 }
 
 @app.get("/sse")
@@ -35,7 +39,6 @@ async def sse_endpoint(request: Request):
 
 @app.post("/sse")
 async def handle_sse_post(request: Request):
-    """Обработка POST-запросов от Алисы (если она шлет их сюда)"""
     try:
         data = await request.json()
         return await process_mcp_request(data)
