@@ -2,3 +2,5 @@ fastapi
 uvicorn
 httpx
 mcp
+starlette
+sse-starlette
