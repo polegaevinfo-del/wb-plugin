@@ -1,6 +1,6 @@
 fastapi
 uvicorn
 httpx
-mcp
+mcp==1.2.0
 starlette
 sse-starlette
